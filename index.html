@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Launcher</title>
+<meta name="description" content="Launcher ligero para jugar a Minecraft con todas sus versiones, mods y modpacks de Modrinth y grupos con chat, voz y mundo compartido. Versión 1.0 para Windows.">
+<meta name="theme-color" content="#6d28d9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sky Launcher">
+<meta property="og:description" content="Tu cielo, tus reglas. Versiones, mods, modpacks y grupos en un launcher ligero.">
+<meta property="og:image" content="https://skyfurrdev.github.io/sky-launcher-web/img/portada.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/icon.svg" alt="" width="40" height="40">Sky Launcher</a>
+    <nav aria-label="Secciones">
+      <a href="#grupos">Grupos</a>
+      <a href="#mods">Mods</a>
+      <a href="#versiones">Versiones</a>
+      <a href="#descarga">Descarga</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero" id="inicio">
+    <svg class="stars" aria-hidden="true"><rect x="4%" y="17%"/><rect x="21%" y="12%"/><rect x="93%" y="13%"/><rect x="38%" y="16%"/><rect x="49%" y="26%"/><rect x="51%" y="63%"/><rect x="97%" y="41%"/><rect x="2%" y="58%"/><rect x="33%" y="74%"/></svg>
+    <div class="wrap">
+      <div>
+        <h1>Tu cielo, tus reglas</h1>
+        <p class="lead">Un launcher ligero para jugar a Minecraft: todas las versiones, tus mods y hasta ocho personas en el mismo mundo.</p>
+        <div class="actions">
+          <a class="button" href="descargas/Sky-Launcher-1.0.0-instalador.exe" download>Descargar para Windows</a>
+        </div>
+        <p class="notice">La versión 1.0 ya está disponible, para Windows 10 y 11.</p>
+      </div>
+      <div class="sky" aria-hidden="true">
+        <img class="art moon drift" style="--by:120px" src="img/luna.png" alt="" width="150" height="150">
+        <img class="dragon" src="img/dragon.svg" alt="" width="128" height="128">
+        <img class="art home drift" style="--by:-70px" src="img/isla-casa.png" alt="" width="104" height="80">
+        <img class="art tiny drift" style="--by:-130px" src="img/isla-arbol.png" alt="" width="44" height="54">
+      </div>
+    </div>
+  </section>
+  <div class="clouds far drift" style="--by:-30px"></div>
+  <div class="clouds near"></div>
+
+  <section class="stage" aria-label="El launcher por dentro">
+    <div class="wrap">
+      <picture class="window">
+        <source media="(max-width: 620px)" srcset="img/home-m.webp" width="1080" height="1600">
+        <img src="img/home.webp" width="2240" height="1440" alt="Inicio de Sky Launcher: un menú con Instancias, Grupo, Mods, Modpacks, Skins y Ajustes, y cuatro instancias listas para jugar.">
+      </picture>
+    </div>
+  </section>
+  <div class="clouds dusk"></div>
+
+  <section class="group" id="grupos">
+    <div class="wrap">
+      <h2>Hasta ocho en el mismo mundo</h2>
+      <p class="intro">Pasa una invitación y decide quién entra. Nadie tiene que alquilar un servidor ni abrir puertos en el router.</p>
+      <div class="scene" id="scene" aria-hidden="true">
+        <img class="art ground" src="img/isla-grupo.png" alt="" width="240" height="98">
+        <div class="fire"></div>
+      </div>
+      <div class="asks">
+        <p id="ask" role="status">Luna_04 quiere entrar en el grupo</p>
+        <button class="button" type="button" id="accept">Aceptar</button>
+      </div>
+      <div class="facts">
+        <div><h3>Chat y voz</h3><p>Escribe o habla sin salir del launcher, silencia a quien quieras y expulsa si el grupo es tuyo.</p></div>
+        <div><h3>Abre tu mundo, aunque estés jugando</h3><p>Sal al menú de Minecraft y tu mundo se abre para el grupo. De momento, solo mundos sin mods, desde la 1.7.6.</p></div>
+        <div><h3>De equipo a equipo</h3><p>Todo viaja cifrado. El grupo funciona mientras quien lo creó tenga el launcher abierto, y esa persona y las demás pueden ver sus IP.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="clouds night"></div>
+
+  <section class="packs" id="modpacks">
+    <div class="wrap">
+      <h2>Tu modpack, en ocho caracteres</h2>
+      <p class="intro">Comparte una instancia y dicta el código. La otra persona ve qué trae antes de instalarlo.</p>
+      <p class="code" role="img" aria-label="Código de ejemplo: K7WM-4XPA"><span>K</span><span>7</span><span>W</span><span>M</span><i></i><span>4</span><span>X</span><span>P</span><span>A</span></p>
+      <div class="bags">
+        <div><h3>Viaja con el código</h3><ul><li>Los mods</li><li>La configuración</li><li>Los resource packs y shaders</li></ul></div>
+        <div><h3>Se queda en tu equipo</h3><ul><li>Tus mundos</li><li>Tus capturas</li><li>Tu lista de servidores</li></ul></div>
+        <div><h3>Dura lo justo</h3><p>Funciona mientras tengas el launcher abierto, como mucho 24 horas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mods" id="mods">
+    <div class="wrap">
+      <div>
+        <h2>Pide un mod y vienen los que necesita</h2>
+        <p class="intro">Busca en Modrinth, elige la instancia e instala. El launcher comprueba cada archivo y avisa si dos mods no se llevan bien.</p>
+        <p class="intro">También hay modpacks, resource packs, shaders y datapacks, y puedes activarlos, desactivarlos y actualizarlos.</p>
+      </div>
+      <div class="need">
+        <div class="mod"><img src="img/iris.webp" alt="" width="96" height="96" loading="lazy"><div><h3>Iris Shaders</h3><p>El que tú eliges</p></div><b>Instalado</b></div>
+        <div class="wire" aria-hidden="true"></div>
+        <div class="mod"><img src="img/sodium.webp" alt="" width="96" height="96" loading="lazy"><div><h3>Sodium</h3><p>Lo necesita Iris y se instala con él</p></div><b>Instalado</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skins" id="skins">
+    <div class="wrap">
+      <img src="img/personaje.png" alt="Personaje de Minecraft con el pelo blanco y una sudadera morada con capucha" width="16" height="32" loading="lazy">
+      <div>
+        <h2>Tu skin, sin cuenta de Microsoft</h2>
+        <p class="intro">Elige una imagen de tu equipo y mira tu personaje antes de jugar. Se pone sola al pulsar Jugar, desde Minecraft 1.7.2.</p>
+        <p class="intro">Solo la ves tú: para que la vean los demás hace falta una cuenta de Microsoft.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="clouds floor"></div>
+
+  <section class="versions" id="versiones">
+    <div class="wrap">
+      <h2><span id="count">936</span> versiones, un bloque cada una</h2>
+      <p class="intro">Todas las que publica Mojang, desde 2009. Cada torre es un año; pasa por encima o busca la tuya.</p>
+      <div class="finder">
+        <label for="search">Buscar versión<input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Por ejemplo, 1.8.9"></label>
+        <output id="found" for="search"></output>
+      </div>
+      <canvas id="skyline" height="360" role="img" aria-label="Torres de bloques, una por año, con todas las versiones de Minecraft. Usa el buscador para consultar una."></canvas>
+      <ul class="legend" id="legend"></ul>
+      <p class="loaders">Con Fabric, Quilt, Forge o NeoForge, o sin nada.</p>
+      <div class="facts" style="margin-top:2rem">
+        <div><h3>Java, resuelto</h3><p>Si no tienes el Java que pide el juego, el launcher lo descarga.</p></div>
+        <div><h3>Cada partida, aparte</h3><p>Cada instancia guarda sus mods, mundos y ajustes. Los archivos del juego se comparten para no ocupar el doble.</p></div>
+        <div><h3>Trae lo que ya tienes</h3><p>Importa packs .mrpack e instancias de Prism, MultiMC, ATLauncher y el launcher oficial.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="state" id="descarga">
+    <div class="wrap">
+      <h2>La 1.0 ya está disponible</h2>
+      <p class="intro">Para Windows 10 y 11. El instalador es lo más cómodo; el zip se descomprime y se abre, sin instalar nada.</p>
+      <div class="actions">
+        <a class="button" href="descargas/Sky-Launcher-1.0.0-instalador.exe" download>Descargar el instalador</a>
+        <a class="button quiet" href="descargas/Sky-Launcher-1.0.0-sin-instalar.zip" download>Descargar el zip</a>
+      </div>
+      <dl>
+        <div><dt>Windows puede avisar al abrirlo</dt><dd>El programa no tiene firma de pago, así que puede salir «Windows protegió su PC». Si lo has descargado de esta página, pulsa «Más información» y «Ejecutar de todas formas».</dd></div>
+        <div><dt>Es la primera versión</dt><dd>Una versión anterior ya arranca en Windows, pero la mayoría de las pruebas se han hecho en Linux. Puede aparecer algún fallo.</dd></div>
+        <div><dt>Solo cuentas sin conexión</dt><dd>Eliges un nombre y juegas; no se puede iniciar sesión con una cuenta de Microsoft. Los servidores que comprueban la cuenta no te dejarán entrar.</dd></div>
+        <div><dt>Falta probar los grupos por Internet</dt><dd>El chat, el mundo compartido y los códigos funcionan en nuestras pruebas, pero aún no entre dos casas distintas.</dd></div>
+        <div><dt>Los mods son programas</dt><dd>Un mod puede hacer en tu equipo lo mismo que cualquier programa. Antes de instalar un modpack verás qué archivos no están publicados en Modrinth.</dd></div>
+        <div><dt>Sin actualizaciones automáticas</dt><dd>El launcher avisa al abrirse si hay una versión nueva. Tendrás que descargarla de esta página; tus datos se conservan.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <div class="clouds far"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/dragon.svg" alt="" width="128" height="128">
+    <div>
+      <p><strong lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong></p>
+      <p>Sky Launcher no es un producto oficial de Minecraft. No está aprobado por Mojang ni Microsoft, ni asociado con ellos.</p>
+      <p>Los nombres de jugadores son inventados. Los iconos de los mods son de sus autores.</p>
+    </div>
+  </div>
+</footer>
+<script src="versiones.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
