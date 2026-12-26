@@ -1,5 +1,21 @@
 const $ = (id) => document.getElementById(id);
 
+const TEXTS = {
+  es: {
+    full: "Ocho de ocho. El grupo está completo", asks: (name) => `${name} quiere entrar en el grupo`, empty: "Vaciar la isla", accept: "Aceptar",
+    types: [["Versión final", "versiones finales"], ["Snapshot", "snapshots"], ["Beta", "betas"], ["Alfa", "alfas"]],
+    describe: (id, type, day) => `${id}: ${type.toLowerCase()} del ${day}`, latest: (id) => `La última es la ${id}`,
+    some: (count, text) => `${count} versiones contienen «${text}»`, none: (text) => `Ninguna versión contiene «${text}»`,
+  },
+  en: {
+    full: "Eight out of eight. The group is full", asks: (name) => `${name} wants to join the group`, empty: "Empty the island", accept: "Accept",
+    types: [["Release", "releases"], ["Snapshot", "snapshots"], ["Beta", "betas"], ["Alpha", "alphas"]],
+    describe: (id, type, day) => `${id}: ${type.toLowerCase()} from ${day}`, latest: (id) => `The latest is ${id}`,
+    some: (count, text) => `${count} versions contain “${text}”`, none: (text) => `No version contains “${text}”`,
+  },
+};
+const LANG = document.documentElement.lang, T = TEXTS[LANG];
+
 // Grupo: se acepta a quien pide entrar hasta llegar a ocho, como en el launcher.
 {
   const NAMES = ["Drako_07", "Luna_04", "Pixelado", "Mar_22", "Tomate", "Nube_9", "Farolillo", "Zorro_3"];
@@ -15,8 +31,8 @@ const $ = (id) => document.getElementById(id);
   };
   const update = () => {
     const full = count === NAMES.length;
-    $("ask").textContent = full ? "Ocho de ocho. El grupo está completo" : `${NAMES[count]} quiere entrar en el grupo`;
-    $("accept").textContent = full ? "Vaciar la isla" : "Aceptar";
+    $("ask").textContent = full ? T.full : T.asks(NAMES[count]);
+    $("accept").textContent = full ? T.empty : T.accept;
   };
   const reset = () => {
     for (const person of $("scene").querySelectorAll(".person")) person.remove();
@@ -34,16 +50,11 @@ const $ = (id) => document.getElementById(id);
 
 // Versiones: una torre por año y un bloque por versión.
 {
-  const TYPES = [
-    { name: "Versión final", plural: "versiones finales", color: "#ffffff" },
-    { name: "Snapshot", plural: "snapshots", color: "#6d3fd6" },
-    { name: "Beta", plural: "betas", color: "#fbbf24" },
-    { name: "Alfa", plural: "alfas", color: "#f472b6" },
-  ];
+  const TYPES = ["#ffffff", "#6d3fd6", "#fbbf24", "#f472b6"].map((color, type) => ({ color, name: T.types[type][0], plural: T.types[type][1] }));
   const versions = window.VERSIONES.map(([id, type, date]) => ({ id, type, date, year: Number(date.slice(0, 4)) }));
   const canvas = $("skyline"), context = canvas.getContext("2d");
   const years = [...new Set(versions.map((version) => version.year))];
-  const day = new Intl.DateTimeFormat("es", { dateStyle: "long", timeZone: "UTC" });
+  const day = new Intl.DateTimeFormat(LANG, { dateStyle: "long", timeZone: "UTC" });
   let blocks = [], over = null, matches = null, size = 0;
 
   $("count").textContent = versions.length;
@@ -94,16 +105,16 @@ const $ = (id) => document.getElementById(id);
     const slot = width / years.length;
     years.forEach((year, column) => context.fillText(width > 700 ? year : `'${String(year).slice(2)}`, (column + 0.5) * slot, height - 6));
   };
-  const describe = (version) => `${version.id}: ${TYPES[version.type].name.toLowerCase()} del ${day.format(new Date(version.date))}`;
+  const describe = (version) => T.describe(version.id, TYPES[version.type].name, day.format(new Date(version.date)));
   const say = () => {
     const text = $("search").value.trim().toLowerCase();
     if (over) $("found").textContent = describe(over.version);
-    else if (!text) $("found").textContent = `La última es la ${versions.findLast((version) => version.type === 0).id}`;
+    else if (!text) $("found").textContent = T.latest(versions.findLast((version) => version.type === 0).id);
     else {
       const exact = versions.find((version) => version.id.toLowerCase() === text);
       if (exact) $("found").textContent = describe(exact);
       else if (matches.size === 1) $("found").textContent = describe([...matches][0]);
-      else $("found").textContent = matches.size ? `${matches.size} versiones contienen «${text}»` : `Ninguna versión contiene «${text}»`;
+      else $("found").textContent = matches.size ? T.some(matches.size, text) : T.none(text);
     }
   };
   const point = (event) => {

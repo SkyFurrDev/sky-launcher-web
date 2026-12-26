@@ -55,8 +55,9 @@ header { position: absolute; inset: 0 0 auto; z-index: 5; }
 header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.25rem; }
 .brand { display: flex; align-items: center; gap: .75rem; font: 500 1.5rem/1 var(--pixel); text-decoration: none; }
 nav { display: flex; gap: 1.5rem; }
-nav a { padding-block: .6rem; text-decoration: none; }
-nav a:hover { text-decoration: underline; }
+nav a, nav button { padding-block: .6rem; text-decoration: none; }
+nav button { padding-inline: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+nav a:hover, nav button:hover { text-decoration: underline; }
 
 /* Portada */
 .hero { position: relative; overflow: clip; background: var(--sky); }

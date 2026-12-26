@@ -8,7 +8,8 @@
   const emit = (event, payload) => (listeners[event] ?? []).forEach((id) => callbacks[id]?.({ event, id, payload: copy(payload) }));
   const id = () => Math.random().toString(36).slice(2, 10);
 
-  let settings = { theme: "dark", fontScale: 100, mirror: "", language: "es", beta: false, groupReconnect: true, openPort: false };
+  const english = location.search === "?en";
+  let settings = { theme: "dark", fontScale: 100, mirror: "", language: english ? "en" : "es", beta: false, groupReconnect: true, openPort: false };
   let accounts = [{ uuid: "1", username: "Drako_07", kind: "offline", isActive: true }];
   const me = () => accounts.find((account) => account.isActive)?.username ?? "Drako_07";
   const active = () => {
@@ -19,10 +20,10 @@
   const skins = {};
   const instance = (name, mcVersion, loader = null) => ({ id: id(), name, mcVersion, memoryMb: 4096, jvmArgs: "", javaPath: "", loader });
   let instances = [
-    instance("Cielo con mods", "1.21.1", { kind: "fabric", version: "0.16.9" }),
+    instance(english ? "Modded sky" : "Cielo con mods", "1.21.1", { kind: "fabric", version: "0.16.9" }),
     instance("Vanilla", "26.4.1"),
-    instance("Magia y máquinas", "1.20.1", { kind: "forge", version: "1.20.1-47.4.32" }),
-    instance("Nostalgia", "b1.7.3"),
+    instance(english ? "Magic and machines" : "Magia y máquinas", "1.20.1", { kind: "forge", version: "1.20.1-47.4.32" }),
+    instance(english ? "Old times" : "Nostalgia", "b1.7.3"),
   ];
   const find = (key) => instances.find((item) => item.id === key);
   const contents = {};
