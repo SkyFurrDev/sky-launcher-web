@@ -21,8 +21,6 @@ async function demo() {
   const go = (name) => page.locator("nav").getByRole("button", { name, exact: true }).click();
   const button = (name) => page.getByRole("button", { name });
   await button("Jugar").first().waitFor();
-  await page.waitForTimeout(400);
-  await page.screenshot({ path: "img/home.png" });
   await button("Jugar").nth(1).click();
   await page.getByText("aquí se abriría Minecraft").waitFor();
   await go("Grupo");
@@ -49,13 +47,35 @@ async function demo() {
   await page.getByRole("img", { name: "Tu personaje de frente" }).waitFor();
   await go("Instancias");
   await page.getByText("Aventura en las nubes", { exact: true }).waitFor();
-  const phone = await open({ viewport: { width: 540, height: 800 }, deviceScaleFactor: 2, locale: "es-ES" }, "demo/");
-  await phone.waitForTimeout(600);
-  await phone.screenshot({ path: "img/home-m.png" });
+}
+
+async function shot(name, path, width, height) {
+  const page = await open({ viewport: { width, height }, deviceScaleFactor: 2 }, path);
+  await page.getByText(/^(Jugado hace poco|Recently played)$/).waitFor();
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `img/${name}.png` });
+}
+
+async function english(width) {
+  const page = await open({ viewport: { width, height: 844 }, reducedMotion: "reduce", locale: "en-US" });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, "la página en inglés se sale de la pantalla");
+  const texts = () => page.evaluate(() => [document.querySelector("main"), document.querySelector("footer")].map((part) =>
+    part.innerText + [...part.querySelectorAll("[alt], [aria-label], [placeholder]")].map((item) => item.alt || item.ariaLabel || item.placeholder).join("\n")).join("\n"));
+  assert.doesNotMatch(await texts(), /[¿¡ñáéíóú«»]|\b(que|para|los|una|desde)\b/, "queda texto en español: hay que añadirlo a ingles.js");
+  await page.fill("#search", "1.8.9");
+  assert.equal(await page.innerText("#found"), "1.8.9: release from December 3, 2015");
+  for (let people = 1; people < 8; people++) await page.click("#accept");
+  assert.match(await page.innerText("#ask"), /Eight out of eight/);
+  await page.getByRole("button", { name: "Español" }).click();
+  await page.getByRole("heading", { name: "Tu cielo, tus reglas" }).waitFor();
+  await page.reload();
+  await page.getByRole("button", { name: "English" }).click();
+  await page.getByRole("heading", { name: "Your sky, your rules" }).waitFor();
+  assert.equal(page.url(), url);
 }
 
 async function web(width, height) {
-  const page = await open({ viewport: { width, height }, reducedMotion: "reduce" });
+  const page = await open({ viewport: { width, height }, reducedMotion: "reduce", locale: "es-ES" });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, "la página se sale de la pantalla");
   for (let people = 1; people < 8; people++) await page.click("#accept");
   assert.match(await page.innerText("#ask"), /Ocho de ocho/);
@@ -66,7 +86,7 @@ async function web(width, height) {
 }
 
 async function cover() {
-  const page = await open({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce" });
+  const page = await open({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce", locale: "es-ES" });
   await page.addStyleTag({ content: "nav,.actions,.notice,.stage,.clouds{display:none!important}.hero .wrap{min-height:630px;padding-block:3rem 2rem}" });
   await page.waitForTimeout(300);
   await page.screenshot({ path: "img/portada.png" });
@@ -80,7 +100,11 @@ async function release() {
   for (const file of new Set(files)) assert.ok((await fetch(url + file, { method: "HEAD" })).ok, `falta ${file}`);
 }
 
-await Promise.all([release(), demo(), web(1440, 900), web(820, 1100), web(390, 844), web(320, 640), cover()]);
+await Promise.all([release(), demo(), web(1440, 900), web(820, 1100), web(390, 844), web(320, 640), english(1440), english(390), english(320)]);
+await Promise.all([
+  shot("home", "demo/", 1120, 720), shot("home-m", "demo/", 540, 800), cover(),
+  shot("home-en", "demo/?en", 1120, 720), shot("home-en-m", "demo/?en", 540, 800),
+]);
 await browser.close();
 assert.deepEqual(errors, []);
 console.log("Todo bien");

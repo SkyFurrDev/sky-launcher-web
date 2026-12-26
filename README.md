@@ -2,7 +2,7 @@
 
 HTML, CSS y JavaScript sin compilación. Para verla: `python3 -m http.server 4201` en esta carpeta y http://localhost:4201.
 
-- `index.html`: textos. El apartado «Descarga» dice qué conviene saber; hay que actualizarlo con cada versión del launcher.
+- `index.html`: textos en español. `ingles.js` los cambia por los ingleses en la misma dirección, según el navegador o el botón de arriba; si cambias un texto, cámbialo también allí. Los de las partes interactivas están en `pagina.js`. El apartado «Descarga» dice qué conviene saber; hay que actualizarlo con cada versión del launcher.
 - `version.json`: la versión que se ofrece. El launcher la lee al abrirse y avisa si es más nueva que la suya, así que se cambia en cada publicación, junto con las descargas. El launcher se fía de esa dirección: no hay que renunciar nunca al nombre de usuario de GitHub, porque quien lo cogiera podría anunciar una versión falsa.
 - `descargas/`: instalador y zip de la versión actual. Sus nombres están en los enlaces de `index.html`.
 - `style.css` y `pagina.js`: diseño, con la paleta del launcher, y las partes interactivas.
