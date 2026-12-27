@@ -7,7 +7,7 @@
     "Versiones": "Versions",
     "Descarga": "Download",
     "Tu cielo, tus reglas": "Your sky, your rules",
-    "Un launcher ligero para jugar a Minecraft: todas las versiones, tus mods y hasta ocho personas en el mismo mundo.": "A lightweight launcher for Minecraft: every version, your mods and up to eight people in the same world.",
+    "Un launcher ligero y gratis para jugar a Minecraft: todas las versiones, tus mods y hasta ocho personas en el mismo mundo.": "A lightweight free launcher for Minecraft: every version, your mods and up to eight people in the same world.",
     "Descargar para Windows": "Download for Windows",
     "La versión 1.0 ya está disponible, para Windows 10 y 11.": "Version 1.0 is out now for Windows 10 and 11.",
     "El launcher por dentro": "Inside the launcher",
