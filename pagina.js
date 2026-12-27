@@ -7,6 +7,7 @@ const TEXTS = {
     describe: (id, type, day) => `${id}: ${type.toLowerCase()} del ${day}`, latest: (id) => `La última es la ${id}`,
     some: (count, text) => `${count} versiones contienen «${text}»`, none: (text) => `Ninguna versión contiene «${text}»`,
     downloads: ["descarga", "descargas"],
+    names: ["Drako_07", "Luna_04", "Pixelado", "Mar_22", "Tomate", "Nube_9", "Farolillo", "Zorro_3"],
   },
   en: {
     full: "Eight out of eight. The group is full", asks: (name) => `${name} wants to join the group`, empty: "Empty the island", accept: "Accept",
@@ -14,6 +15,7 @@ const TEXTS = {
     describe: (id, type, day) => `${id}: ${type.toLowerCase()} from ${day}`, latest: (id) => `The latest is ${id}`,
     some: (count, text) => `${count} versions contain “${text}”`, none: (text) => `No version contains “${text}”`,
     downloads: ["download", "downloads"],
+    names: ["Drako_07", "Luna_04", "Pixelpup", "River_22", "Tomato", "Cloud_9", "Lantern", "Foxy_3"],
   },
 };
 const LANG = document.documentElement.lang, T = TEXTS[LANG];
@@ -47,7 +49,7 @@ const LANG = document.documentElement.lang, T = TEXTS[LANG];
 
 // Grupo: se acepta a quien pide entrar hasta llegar a ocho, como en el launcher.
 {
-  const NAMES = ["Drako_07", "Luna_04", "Pixelado", "Mar_22", "Tomate", "Nube_9", "Farolillo", "Zorro_3"];
+  const NAMES = T.names;
   const PLACES = [-15, 16, -31, 32, -48, 49, -65, 66];
   let count = 0;
   const add = () => {

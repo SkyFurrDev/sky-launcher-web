@@ -66,18 +66,24 @@ def tree(d, x, y, r=8):
     for py in range(cy - r, cy + r + 1):
         for px in range(x - r, x + r + 1):
             k = math.hypot(px - x, (py - cy) * 1.15)
-            if k <= r:
+            if k < r:
                 lit = math.hypot(px - x + 3, py - cy + 3) < r * 0.62
                 dark = math.hypot(px - x + 2, py - cy + 2) > r * 0.98
                 d.point((px, py), PALE if lit and (px + py) % 3 else "#7c3aed" if dark else LILAC)
 
 
 def pine(d, x, y, h=20):
+    """Simétrico alrededor de los píxeles x - 1 y x, que son el tronco. Se ve entero sobre cualquiera de los cielos."""
     d.rectangle((x - 1, y - 3, x, y), NIGHT)
     for i in range(h):
-        half = (i % 6) * 0.7 + i * 0.28
-        d.line((x - half, y - 3 - h + i, x + half - 1, y - 3 - h + i), DUSK)
-        d.line((x - half, y - 3 - h + i, x - half * 0.3, y - 3 - h + i), "#7c3aed")
+        half = int((i % 6) * 0.7 + i * 0.28)
+        row = y - 3 - h + i
+        d.line((x - 1 - half, row, x + half, row), "#7c3aed")
+        d.line((x + half // 3, row, x + half, row), "#371378")
+
+
+def tuft(d, x, y):
+    d.point([(x - 2, y - 1), (x - 1, y), (x, y - 2), (x, y - 1), (x, y), (x + 1, y), (x + 2, y - 1)], LILAC)
 
 
 def house(d, x, y):
@@ -95,24 +101,29 @@ def island(w, depth, seed, top=0, pad=34):
     """Isla flotante: hierba arriba y roca que acaba en pico. `pad` deja sitio a lo que lleve encima."""
     rnd = random.Random(seed)
     image, d = canvas(w, pad + depth + 6)
-    jag = 0
+    jag, bottoms = 0, []
     for x in range(w):
         u = (x - w / 2 + 0.5) / (w / 2)
         if x % 3 == 0:
             jag = rnd.randint(-4, 4)
-        bottom = pad + 5 + max(0, int((depth - 6) * (1 - abs(u) ** 1.35) + jag * (1 - abs(u))))
+        bottoms.append(pad + 5 + max(0, int((depth - 6) * (1 - abs(u) ** 1.35) + jag * (1 - abs(u)))))
+    for x, bottom in enumerate(bottoms):
+        u = (x - w / 2 + 0.5) / (w / 2)
+        # El borde llega hasta la columna de al lado, para que el contorno no tenga huecos.
+        edge = min(bottoms[max(0, x - 1):x + 2])
         for y in range(pad, bottom + 1):
             k = (y - pad) / depth
+            sunny = u < 0.25 - k * 0.4
             if y - pad < 2:
                 color = PALE
             elif y - pad < 5 + (x * 7 % 5 in (0, 3)):
                 color = LILAC if (x + y) % 4 else VIOLET
-            elif x % 11 < 5 and (y // 4 + x // 11) % 3 == 0:
-                color = "#5b21b6" if u < 0.25 else DUSK
-            else:
-                color = DUSK if u < 0.25 - k * 0.4 else "#371378"
-            if y > bottom - 2:
+            elif y > min(edge, bottom - 2):
                 color = NIGHT
+            elif x % 11 < 5 and (y // 4 + x // 11) % 3 == 0:
+                color = "#7434da" if sunny else DUSK
+            else:
+                color = "#5b21b6" if sunny else "#371378"
             d.point((x, y), color)
     return image, d
 
@@ -129,12 +140,11 @@ def scenes():
     save(image, "isla-arbol.png")
     image, d = island(240, 52, 5, pad=40)
     tree(d, 14, 39, 10)
-    pine(d, 214, 39, 27)
-    pine(d, 228, 39, 18)
-    tree(d, 197, 39, 7)
-    for x in (32, 58, 170, 184, 101):
-        d.rectangle((x, 38, x, 39), PALE)
-        d.point((x, 37), WHITE)
+    pine(d, 216, 39, 27)
+    pine(d, 230, 39, 18)
+    tree(d, 200, 39, 7)
+    for x in (32, 45, 97, 161):
+        tuft(d, x, 39)
     # Leña de la hoguera; el fuego va aparte porque se mueve.
     d.rectangle((113, 38, 127, 39), NIGHT)
     d.rectangle((115, 37, 125, 37), "#371378")
