@@ -4,7 +4,7 @@ HTML, CSS y JavaScript sin compilación. Para verla: `python3 -m http.server 420
 
 - `index.html`: textos en español. `ingles.js` los cambia por los ingleses en la misma dirección, según el navegador o el botón de arriba; si cambias un texto, cámbialo también allí. Los de las partes interactivas están en `pagina.js`. El apartado «Descarga» dice qué conviene saber; hay que actualizarlo con cada versión del launcher.
 - `version.json`: la versión que se ofrece. El launcher la lee al abrirse y avisa si es más nueva que la suya, así que se cambia en cada publicación, junto con las descargas. El launcher se fía de esa dirección: no hay que renunciar nunca al nombre de usuario de GitHub, porque quien lo cogiera podría anunciar una versión falsa.
-- Descargas: el instalador y el zip están en la publicación (Release) de cada versión, con la etiqueta `vX.Y.Z`, y los tres enlaces de `index.html` apuntan a ella. Hay que crearla antes de cambiar los enlaces. GitHub cuenta esas descargas y la página muestra la suma de todas las versiones.
+- Descargas: el instalador y el zip están en la publicación (Release) de cada versión, con la etiqueta `vX.Y.Z`, y los tres enlaces de `index.html` apuntan a ella. Hay que crearla antes de cambiar los enlaces. Su descripción está en `publicaciones/`. GitHub cuenta esas descargas y la página muestra la suma de todas las versiones.
 - `style.css` y `pagina.js`: diseño, con la paleta del launcher, y las partes interactivas.
 - `demo/`: la interfaz real del launcher con un backend simulado (`herramientas/demo.js`), solo para hacer las capturas. Se genera y no se sube.
 - `versiones.js`: lista de versiones de Mojang. También se genera.
