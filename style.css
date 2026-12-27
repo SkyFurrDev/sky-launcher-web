@@ -64,8 +64,9 @@ nav a:hover, nav button:hover { text-decoration: underline; }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; min-height: 53rem; padding-block: 5rem 15rem; }
 .lead { max-width: 33rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-.downloads { margin-top: 1rem; }
-.downloads strong { font-size: 1.5rem; font-weight: 700; }
+.downloads, .visitors { margin-top: 1rem; }
+.downloads + .visitors { margin-top: .25rem; }
+.downloads strong, .visitors strong { font-size: 1.5rem; font-weight: 700; }
 .notice { margin-top: 1.25rem; color: var(--soft); }
 .sky { position: relative; justify-self: center; width: calc(150 * var(--px)); height: calc(150 * var(--px)); margin-right: calc(-6 * var(--px)); }
 .sky > * { position: absolute; }

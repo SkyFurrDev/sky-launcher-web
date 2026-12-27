@@ -6,7 +6,7 @@ const TEXTS = {
     types: [["Versión final", "versiones finales"], ["Snapshot", "snapshots"], ["Beta", "betas"], ["Alfa", "alfas"]],
     describe: (id, type, day) => `${id}: ${type.toLowerCase()} del ${day}`, latest: (id) => `La última es la ${id}`,
     some: (count, text) => `${count} versiones contienen «${text}»`, none: (text) => `Ninguna versión contiene «${text}»`,
-    downloads: ["descarga", "descargas"],
+    downloads: ["descarga", "descargas"], visitors: ["visitante", "visitantes"],
     names: ["Drako_07", "Luna_04", "Pixelado", "Mar_22", "Tomate", "Nube_9", "Farolillo", "Zorro_3"],
   },
   en: {
@@ -14,26 +14,44 @@ const TEXTS = {
     types: [["Release", "releases"], ["Snapshot", "snapshots"], ["Beta", "betas"], ["Alpha", "alphas"]],
     describe: (id, type, day) => `${id}: ${type.toLowerCase()} from ${day}`, latest: (id) => `The latest is ${id}`,
     some: (count, text) => `${count} versions contain “${text}”`, none: (text) => `No version contains “${text}”`,
-    downloads: ["download", "downloads"],
+    downloads: ["download", "downloads"], visitors: ["visitor", "visitors"],
     names: ["Drako_07", "Luna_04", "Pixelpup", "River_22", "Tomato", "Cloud_9", "Lantern", "Foxy_3"],
   },
 };
 const LANG = document.documentElement.lang, T = TEXTS[LANG];
 
+// Contadores: "downloads" o "visitors", la clase del sitio donde sale y sus palabras en TEXTS.
+const showCount = (kind, total) => {
+  for (const place of document.querySelectorAll(`.${kind}`)) {
+    const number = document.createElement("strong");
+    number.textContent = total.toLocaleString(LANG);
+    place.replaceChildren(number, ` ${T[kind][total === 1 ? 0 : 1]}`);
+    place.hidden = false;
+  }
+};
+
+// Visitantes: cada navegador suma una sola vez ("hit") y luego solo consulta ("get"). Si Abacus no responde, no sale nada.
+{
+  let counted = true;
+  try {
+    counted = localStorage.getItem("visitante") !== null;
+  } catch { /* sin almacenamiento no se suma, porque contaría en cada visita */ }
+  fetch(`https://abacus.jasoncameron.dev/${counted ? "get" : "hit"}/sky-launcher-web/visitantes`, { cache: "no-store" })
+    .then((response) => (response.ok ? response.json() : {}))
+    .then(({ value }) => {
+      if (!Number.isInteger(value)) return;
+      showCount("visitors", value);
+      if (!counted) localStorage.setItem("visitante", "1");
+    })
+    .catch(() => {});
+}
+
 // Descargas: las cuenta GitHub en las publicaciones (Releases) del repositorio.
 {
-  const show = (total) => {
-    for (const place of document.querySelectorAll(".downloads")) {
-      const number = document.createElement("strong");
-      number.textContent = total.toLocaleString(LANG);
-      place.replaceChildren(number, ` ${T.downloads[total === 1 ? 0 : 1]}`);
-      place.hidden = false;
-    }
-  };
   // GitHub limita las consultas por conexión: si no responde, se queda el último número que se vio aquí.
   try {
     const last = localStorage.getItem("descargas");
-    if (last) show(Number(last));
+    if (last) showCount("downloads", Number(last));
   } catch { /* sin almacenamiento solo sale el número nuevo */ }
   fetch("https://api.github.com/repos/SkyFurrDev/sky-launcher-web/releases?per_page=100")
     .then((response) => (response.ok ? response.json() : []))
@@ -41,7 +59,7 @@ const LANG = document.documentElement.lang, T = TEXTS[LANG];
       const files = releases.flatMap((release) => release.assets);
       if (!files.length) return;
       const total = files.reduce((sum, file) => sum + file.download_count, 0);
-      show(total);
+      showCount("downloads", total);
       localStorage.setItem("descargas", total);
     })
     .catch(() => {});

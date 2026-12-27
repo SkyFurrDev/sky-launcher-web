@@ -17,6 +17,11 @@ const open = async (options, path = "") => {
     { name: "Sky-Launcher-1.0.0-instalador.exe", download_count: 1200 },
     { name: "Sky-Launcher-1.0.0-sin-instalar.zip", download_count: 34 },
   ] }] }));
+  page.visits = [];
+  await page.route("https://abacus.jasoncameron.dev/**", (route) => {
+    page.visits.push(route.request().url().split("/")[3]);
+    return route.fulfill({ json: { value: 567 } });
+  });
   await page.goto(url + path);
   return page;
 };
@@ -68,6 +73,7 @@ async function english(width) {
     part.innerText + [...part.querySelectorAll("[alt], [aria-label], [placeholder]")].map((item) => item.alt || item.ariaLabel || item.placeholder).join("\n")).join("\n"));
   assert.doesNotMatch(await texts(), /[¿¡ñáéíóú«»]|\b(que|para|los|una|desde)\b/, "queda texto en español: hay que añadirlo a ingles.js");
   await page.getByText("1,234 downloads").first().waitFor();
+  await page.getByText("567 visitors").waitFor();
   await page.fill("#search", "1.8.9");
   assert.equal(await page.innerText("#found"), "1.8.9: release from December 3, 2015");
   for (let people = 1; people < 8; people++) await page.click("#accept");
@@ -78,6 +84,8 @@ async function english(width) {
   await page.getByRole("button", { name: "English" }).click();
   await page.getByRole("heading", { name: "Your sky, your rules" }).waitFor();
   assert.equal(page.url(), url);
+  await page.getByText("567 visitors").waitFor();
+  assert.deepEqual(page.visits, ["hit", "get", "get", "get"], "cada navegador debe sumar una sola visita");
 }
 
 async function web(width, height) {
@@ -93,7 +101,7 @@ async function web(width, height) {
 
 async function cover(name, locale) {
   const page = await open({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce", locale });
-  await page.addStyleTag({ content: "nav,.actions,.notice,.downloads,.stage,.clouds{display:none!important}.hero .wrap{min-height:630px;padding-block:3rem 2rem}" });
+  await page.addStyleTag({ content: "nav,.actions,.notice,.downloads,.visitors,.stage,.clouds{display:none!important}.hero .wrap{min-height:630px;padding-block:3rem 2rem}" });
   await page.waitForTimeout(300);
   await page.screenshot({ path: `img/${name}.png` });
 }

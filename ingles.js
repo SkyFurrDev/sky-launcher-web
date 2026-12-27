@@ -79,6 +79,7 @@
     "Sin actualizaciones automáticas": "No automatic updates",
     "El launcher avisa al abrirse si hay una versión nueva. Tendrás que descargarla de esta página; tus datos se conservan.": "The launcher tells you on opening if there's a new version. You'll need to download it from this page; your data is kept.",
     "Sky Launcher no es un producto oficial de Minecraft. No está aprobado por Mojang ni Microsoft, ni asociado con ellos.": "",
+    "Al entrar, la página apunta en tu navegador que ya te ha contado. El total de visitantes lo lleva Abacus, un servicio externo.": "When you arrive, the page notes in your browser that you've been counted. The visitor total is kept by Abacus, an outside service.",
     "Los nombres de jugadores son inventados. Los iconos de los mods son de sus autores.": "Player names are made up. Mod icons belong to their authors."
   };
   const saved = () => {
