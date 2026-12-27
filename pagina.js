@@ -6,15 +6,37 @@ const TEXTS = {
     types: [["Versión final", "versiones finales"], ["Snapshot", "snapshots"], ["Beta", "betas"], ["Alfa", "alfas"]],
     describe: (id, type, day) => `${id}: ${type.toLowerCase()} del ${day}`, latest: (id) => `La última es la ${id}`,
     some: (count, text) => `${count} versiones contienen «${text}»`, none: (text) => `Ninguna versión contiene «${text}»`,
+    downloads: ["descarga", "descargas"],
   },
   en: {
     full: "Eight out of eight. The group is full", asks: (name) => `${name} wants to join the group`, empty: "Empty the island", accept: "Accept",
     types: [["Release", "releases"], ["Snapshot", "snapshots"], ["Beta", "betas"], ["Alpha", "alphas"]],
     describe: (id, type, day) => `${id}: ${type.toLowerCase()} from ${day}`, latest: (id) => `The latest is ${id}`,
     some: (count, text) => `${count} versions contain “${text}”`, none: (text) => `No version contains “${text}”`,
+    downloads: ["download", "downloads"],
   },
 };
 const LANG = document.documentElement.lang, T = TEXTS[LANG];
+
+// Descargas: GitHub cuenta las de los archivos de cada publicación («release»). Sin ella, los enlaces siguen a descargas/.
+fetch("https://api.github.com/repos/SkyFurrDev/sky-launcher-web/releases?per_page=100")
+  .then((response) => (response.ok ? response.json() : []))
+  .then((releases) => {
+    const files = releases.flatMap((release) => release.assets);
+    if (!files.length) return;
+    for (const link of document.querySelectorAll("a[download]")) {
+      const file = files.find((file) => link.href.endsWith(`/${file.name}`));
+      if (file) link.href = file.browser_download_url;
+    }
+    const total = files.reduce((sum, file) => sum + file.download_count, 0);
+    for (const place of document.querySelectorAll(".downloads")) {
+      const number = document.createElement("strong");
+      number.textContent = total.toLocaleString(LANG);
+      place.replaceChildren(number, ` ${T.downloads[total === 1 ? 0 : 1]}`);
+      place.hidden = false;
+    }
+  })
+  .catch(() => {});
 
 // Grupo: se acepta a quien pide entrar hasta llegar a ocho, como en el launcher.
 {
