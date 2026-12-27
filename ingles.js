@@ -27,7 +27,7 @@
     "Todo viaja cifrado. El grupo funciona mientras quien lo creó tenga el launcher abierto, y esa persona y las demás pueden ver sus IP.": "Everything is encrypted on the way. The group works while its creator has the launcher open, and that person and each member can see each other's IP address.",
     "Tu modpack, en ocho caracteres": "Your modpack in eight characters",
     "Comparte una instancia y dicta el código. La otra persona ve qué trae antes de instalarlo.": "Share an instance and read out the code. The other person sees what's inside before installing it.",
-    "Código de ejemplo: K7WM-4XPA": "Example code: K7WM-4XPA",
+    "Código de ejemplo: KRWM-4XPA": "Example code: KRWM-4XPA",
     "Viaja con el código": "Travels with the code",
     "Los mods": "Your mods",
     "La configuración": "Their settings",
