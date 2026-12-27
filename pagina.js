@@ -18,25 +18,32 @@ const TEXTS = {
 };
 const LANG = document.documentElement.lang, T = TEXTS[LANG];
 
-// Descargas: GitHub cuenta las de los archivos de cada publicación («release»). Sin ella, los enlaces siguen a descargas/.
-fetch("https://api.github.com/repos/SkyFurrDev/sky-launcher-web/releases?per_page=100")
-  .then((response) => (response.ok ? response.json() : []))
-  .then((releases) => {
-    const files = releases.flatMap((release) => release.assets);
-    if (!files.length) return;
-    for (const link of document.querySelectorAll("a[download]")) {
-      const file = files.find((file) => link.href.endsWith(`/${file.name}`));
-      if (file) link.href = file.browser_download_url;
-    }
-    const total = files.reduce((sum, file) => sum + file.download_count, 0);
+// Descargas: las cuenta GitHub en las publicaciones (Releases) del repositorio.
+{
+  const show = (total) => {
     for (const place of document.querySelectorAll(".downloads")) {
       const number = document.createElement("strong");
       number.textContent = total.toLocaleString(LANG);
       place.replaceChildren(number, ` ${T.downloads[total === 1 ? 0 : 1]}`);
       place.hidden = false;
     }
-  })
-  .catch(() => {});
+  };
+  // GitHub limita las consultas por conexión: si no responde, se queda el último número que se vio aquí.
+  try {
+    const last = localStorage.getItem("descargas");
+    if (last) show(Number(last));
+  } catch { /* sin almacenamiento solo sale el número nuevo */ }
+  fetch("https://api.github.com/repos/SkyFurrDev/sky-launcher-web/releases?per_page=100")
+    .then((response) => (response.ok ? response.json() : []))
+    .then((releases) => {
+      const files = releases.flatMap((release) => release.assets);
+      if (!files.length) return;
+      const total = files.reduce((sum, file) => sum + file.download_count, 0);
+      show(total);
+      localStorage.setItem("descargas", total);
+    })
+    .catch(() => {});
+}
 
 // Grupo: se acepta a quien pide entrar hasta llegar a ocho, como en el launcher.
 {
