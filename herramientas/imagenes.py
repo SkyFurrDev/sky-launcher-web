@@ -7,4 +7,5 @@ for name in ("home", "home-m", "home-en", "home-en-m"):
     source = IMG / f"{name}.png"
     Image.open(source).convert("RGB").save(IMG / f"{name}.webp", quality=86, method=6)
     source.unlink()
-Image.open(IMG / "portada.png").convert("RGB").quantize(96).save(IMG / "portada.png", optimize=True)
+for name in ("portada.png", "portada-en.png"):
+    Image.open(IMG / name).convert("RGB").quantize(96).save(IMG / name, optimize=True)

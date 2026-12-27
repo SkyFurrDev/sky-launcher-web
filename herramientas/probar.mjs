@@ -91,11 +91,11 @@ async function web(width, height) {
   assert.match(await page.innerText("#found"), /Ninguna/);
 }
 
-async function cover() {
-  const page = await open({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce", locale: "es-ES" });
+async function cover(name, locale) {
+  const page = await open({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce", locale });
   await page.addStyleTag({ content: "nav,.actions,.notice,.downloads,.stage,.clouds{display:none!important}.hero .wrap{min-height:630px;padding-block:3rem 2rem}" });
   await page.waitForTimeout(300);
-  await page.screenshot({ path: "img/portada.png" });
+  await page.screenshot({ path: `img/${name}.png` });
 }
 
 async function release() {
@@ -107,7 +107,7 @@ async function release() {
 
 await Promise.all([release(), demo(), web(1440, 900), web(820, 1100), web(390, 844), web(320, 640), english(1440), english(390), english(320)]);
 await Promise.all([
-  shot("home", "demo/", 1120, 720), shot("home-m", "demo/", 540, 800), cover(),
+  shot("home", "demo/", 1120, 720), shot("home-m", "demo/", 540, 800), cover("portada", "es-ES"), cover("portada-en", "en-US"),
   shot("home-en", "demo/?en", 1120, 720), shot("home-en-m", "demo/?en", 540, 800),
 ]);
 await browser.close();
