@@ -65,7 +65,7 @@ nav a:hover, nav button:hover { text-decoration: underline; }
 .lead { max-width: 33rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .downloads { margin-top: 1rem; }
-.downloads strong { font: 500 1.9rem/1 "Pixelify Sans", sans-serif; }
+.downloads strong { font-size: 1.5rem; font-weight: 700; }
 .notice { margin-top: 1.25rem; color: var(--soft); }
 .sky { position: relative; justify-self: center; width: calc(150 * var(--px)); height: calc(150 * var(--px)); margin-right: calc(-6 * var(--px)); }
 .sky > * { position: absolute; }
