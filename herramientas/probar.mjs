@@ -12,6 +12,11 @@ const open = async (options, path = "") => {
   page.setDefaultTimeout(6000);
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => ["error", "warning"].includes(message.type()) && errors.push(message.text()));
+  // Un ejemplo, para no depender de la red ni sumar descargas.
+  await page.route("https://api.github.com/**", (route) => route.fulfill({ json: [{ assets: [
+    { name: "Sky-Launcher-1.0.0-instalador.exe", download_count: 1200, browser_download_url: "https://github.com/instalador.exe" },
+    { name: "Sky-Launcher-1.0.0-sin-instalar.zip", download_count: 34, browser_download_url: "https://github.com/sin-instalar.zip" },
+  ] }] }));
   await page.goto(url + path);
   return page;
 };
@@ -62,6 +67,9 @@ async function english(width) {
   const texts = () => page.evaluate(() => [document.querySelector("main"), document.querySelector("footer")].map((part) =>
     part.innerText + [...part.querySelectorAll("[alt], [aria-label], [placeholder]")].map((item) => item.alt || item.ariaLabel || item.placeholder).join("\n")).join("\n"));
   assert.doesNotMatch(await texts(), /[¿¡ñáéíóú«»]|\b(que|para|los|una|desde)\b/, "queda texto en español: hay que añadirlo a ingles.js");
+  await page.getByText("1,234 downloads").first().waitFor();
+  assert.deepEqual(await page.locator("a[download]").evaluateAll((links) => links.map((link) => link.href)),
+    ["instalador.exe", "instalador.exe", "sin-instalar.zip"].map((name) => `https://github.com/${name}`));
   await page.fill("#search", "1.8.9");
   assert.equal(await page.innerText("#found"), "1.8.9: release from December 3, 2015");
   for (let people = 1; people < 8; people++) await page.click("#accept");
@@ -87,7 +95,7 @@ async function web(width, height) {
 
 async function cover() {
   const page = await open({ viewport: { width: 1200, height: 630 }, reducedMotion: "reduce", locale: "es-ES" });
-  await page.addStyleTag({ content: "nav,.actions,.notice,.stage,.clouds{display:none!important}.hero .wrap{min-height:630px;padding-block:3rem 2rem}" });
+  await page.addStyleTag({ content: "nav,.actions,.notice,.downloads,.stage,.clouds{display:none!important}.hero .wrap{min-height:630px;padding-block:3rem 2rem}" });
   await page.waitForTimeout(300);
   await page.screenshot({ path: "img/portada.png" });
 }
